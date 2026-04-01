@@ -92,9 +92,9 @@
                 .then(data => {
                     results.innerHTML = '';
                     data.forEach(function (item) {
-                        // TODO
                         const lst = document.createElement('li');
                         const a = document.createElement('a');
+                        a.href = '#';
                         a.innerText = `${item.name} ${item.surname}`;
 
                         a.addEventListener('click', function (e) {

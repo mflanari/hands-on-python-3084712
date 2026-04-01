@@ -93,6 +93,7 @@
             // on third keystroke, show results
             const searchInput = e.target.value;
             if (searchInput.length < 2) {
+                results.innerHTML = '';
                 return
             }
             fetch('/laureates/?flName=' + e.target.value)
@@ -100,9 +101,9 @@
                 .then(data => {
                     results.innerHTML = '';
                     data.forEach(function (item) {
-                        // TODO
                         const lst = document.createElement('li');
                         const a = document.createElement('a');
+                        a.href = '#';
                         a.innerText = `${item.name} ${item.surname}`;
 
                         a.addEventListener('click', function (e) {
